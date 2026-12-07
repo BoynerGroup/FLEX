@@ -11,7 +11,6 @@
 #import "FLEXManager+Extensibility.h"
 #import "FLEXManager+Networking.h"
 #import "FLEXManager+NetworkErrors.h"
-#import "FLEXManager+NetworkTransactions.h"
 
 #import "FLEXExplorerToolbar.h"
 #import "FLEXExplorerToolbarItem.h"
