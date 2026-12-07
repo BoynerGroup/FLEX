@@ -10,6 +10,13 @@
 #import "FLEXNetworkRecorder.h"
 #import "FLEXNetworkTransaction.h"
 
+static NSInteger FLEXStatusCode(FLEXHTTPTransaction *transaction) {
+    if ([transaction.response isKindOfClass:[NSHTTPURLResponse class]]) {
+        return ((NSHTTPURLResponse *)transaction.response).statusCode;
+    }
+    return 0;
+}
+
 @interface FLEXNetworkTransactionRecord ()
 @property (nonatomic, readwrite, copy) NSString *requestID;
 @property (nonatomic, readwrite) NSDate *startTime;
@@ -28,6 +35,8 @@
 @property (nonatomic, readwrite, copy, nullable) NSString *errorDomain;
 @property (nonatomic, readwrite) NSInteger errorCode;
 @property (nonatomic, readwrite, copy, nullable) NSString *errorDescription;
+
++ (instancetype)recordWithTransaction:(FLEXHTTPTransaction *)transaction includesBodies:(BOOL)includesBodies;
 @end
 
 @implementation FLEXNetworkTransactionRecord
@@ -67,13 +76,6 @@
         record.errorDescription = error.localizedDescription;
     }
     return record;
-}
-
-static NSInteger FLEXStatusCode(FLEXHTTPTransaction *transaction) {
-    if ([transaction.response isKindOfClass:[NSHTTPURLResponse class]]) {
-        return ((NSHTTPURLResponse *)transaction.response).statusCode;
-    }
-    return 0;
 }
 
 @end
