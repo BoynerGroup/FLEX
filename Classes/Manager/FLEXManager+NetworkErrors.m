@@ -65,7 +65,8 @@ static NSInteger FLEXStatusCode(FLEXHTTPTransaction *transaction) {
     }
     if (includesBodies) {
         record.requestBody = transaction.cachedRequestBody;
-        if (record.isComplete) {
+        BOOL isRedirect = record.statusCode >= 300 && record.statusCode < 400;
+        if (record.isComplete && !isRedirect) {
             record.responseBody = [FLEXNetworkRecorder.defaultRecorder cachedResponseBodyForTransaction:transaction];
         }
     }

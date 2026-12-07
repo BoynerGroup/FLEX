@@ -12,6 +12,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface FLEXNetworkTransactionRecord : NSObject
 
+/// The same for every redirect hop of a task: each hop is a separate record with this ID.
 @property (nonatomic, readonly, copy) NSString *requestID;
 @property (nonatomic, readonly) NSDate *startTime;
 @property (nonatomic, readonly) NSTimeInterval latency;
@@ -26,7 +27,8 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, readonly) NSInteger statusCode;
 @property (nonatomic, readonly, copy) NSDictionary<NSString *, NSString *> *responseHeaders;
 @property (nonatomic, readonly, copy, nullable) NSString *MIMEType;
-/// nil when the body was not cached (media types, cache purged under memory pressure)
+/// nil when the body was not cached (media types, cache purged under memory pressure),
+/// for redirect (3xx) hops, whose cached body belongs to the final response of the same requestID,
 /// and for records returned by recentNetworkErrorsWithLimit:.
 @property (nonatomic, readonly, copy, nullable) NSData *responseBody;
 @property (nonatomic, readonly) int64_t receivedDataLength;
